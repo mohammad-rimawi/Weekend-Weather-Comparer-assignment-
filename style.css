@@ -1,0 +1,207 @@
+:root {
+  --bg: #eef3f6;
+  --surface: #ffffff;
+  --ink: #10222e;
+  --muted: #5a6e7b;
+  --line: #d3dee5;
+  --teal: #1c7c8c;
+  --teal-dark: #145d69;
+  --amber: #f0b429;
+  --amber-ink: #5c4200;
+  --danger: #a3302a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1a22;
+    --surface: #16262f;
+    --ink: #e6eef3;
+    --muted: #93a8b5;
+    --line: #2a3f4b;
+    --teal: #4cb5c6;
+    --teal-dark: #7fd0de;
+    --amber: #f0b429;
+    --amber-ink: #3a2a00;
+    --danger: #ff8a80;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.top {
+  padding: 2.5rem 1.25rem 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.top h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+
+.top p { margin: 0; color: var(--muted); max-width: 60ch; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem 2rem; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin: 1rem 0;
+}
+
+#search-form { flex: 1 1 320px; }
+
+label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 0.25rem; }
+
+.row { display: flex; gap: 0.5rem; }
+
+input, select {
+  font: inherit;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+input { flex: 1; min-width: 0; }
+
+button {
+  font: inherit;
+  padding: 0.65rem 1.2rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--teal);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover { background: var(--teal-dark); }
+
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+.results {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.results li + li { border-top: 1px solid var(--line); }
+
+.results button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 0;
+  padding: 0.7rem 0.9rem;
+}
+
+.results button:hover { background: var(--bg); }
+
+.results small { color: var(--muted); }
+
+.status { min-height: 1.5rem; margin: 0.25rem 0 0.75rem; color: var(--muted); }
+.status.error { color: var(--danger); }
+
+.best {
+  background: var(--amber);
+  color: var(--amber-ink);
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.best strong { font-size: 1.35rem; }
+
+.cities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.city {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.city-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.city-head h2 { margin: 0; font-size: 1.3rem; }
+.city-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+.remove {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.remove:hover { color: var(--danger); background: transparent; border-color: var(--danger); }
+
+.now {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.now .icon { font-size: 3rem; line-height: 1; }
+.now .temp { font-size: 2.4rem; font-weight: 700; line-height: 1; }
+.now .desc { color: var(--muted); }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.facts li { background: var(--bg); border-radius: 6px; padding: 0.5rem; }
+.facts span { display: block; color: var(--muted); font-size: 0.8rem; }
+
+.days { list-style: none; margin: 0; padding: 0; }
+
+.day {
+  display: grid;
+  grid-template-columns: 5.5rem 1.8rem 1fr 3.2rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.4rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.day.top-day { background: var(--amber); color: var(--amber-ink); border-radius: 6px; border-top-color: transparent; }
+.day .range { white-space: nowrap; }
+.day .rain { color: var(--muted); font-size: 0.8rem; }
+.day.top-day .rain { color: var(--amber-ink); }
+.day .score { text-align: right; font-weight: 700; }
+
+footer { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem 2rem; color: var(--muted); font-size: 0.85rem; }

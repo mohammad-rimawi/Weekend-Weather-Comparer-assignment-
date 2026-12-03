@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekend Weather Comparer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Weekend Weather Comparer</h1>
+  <p>Add up to four cities and see which one has the best day for outdoor plans this week.</p>
+</header>
+
+<main>
+  <section class="controls">
+    <form id="search-form" autocomplete="off">
+      <label for="city-input">City</label>
+      <div class="row">
+        <input id="city-input" type="text" placeholder="Try Ramallah, Amman, Lisbon" required>
+        <button type="submit">Search</button>
+      </div>
+    </form>
+    <div class="unit-box">
+      <label for="unit">Units</label>
+      <select id="unit">
+        <option value="celsius">Celsius</option>
+        <option value="fahrenheit">Fahrenheit</option>
+      </select>
+    </div>
+  </section>
+
+  <ul id="results" class="results" hidden></ul>
+  <p id="status" class="status" role="status"></p>
+  <section id="best" class="best" hidden></section>
+  <section id="cities" class="cities"></section>
+</main>
+
+<footer>
+  <p>Data from Open-Meteo. Scores are calculated in the browser from rain chance, temperature and wind.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
